@@ -1,0 +1,18 @@
+{
+  "version": "0.2",
+  "language": "en-GB",
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    ".astro",
+    "package-lock.json",
+    "LICENSE"
+  ],
+  "words": [
+    "GRBL",
+    "jank",
+    "profilometer",
+    "Taguchi",
+    "VEXU"
+  ]
+}

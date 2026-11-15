@@ -1,0 +1,86 @@
+---
+// Box at the top of a project page with role, team, period and tools,
+// then what I did and what others did side by side.
+
+import type { Project } from '../lib/projects';
+
+interface Props {
+  data: Project['data'];
+}
+
+const { role, team, period, tools, myPart, othersPart } = Astro.props.data;
+---
+
+<aside class="summary">
+  <dl>
+    <div><dt>Role</dt><dd>{role}</dd></div>
+    <div><dt>Team</dt><dd>{team}</dd></div>
+    <div><dt>When</dt><dd>{period}</dd></div>
+    {tools.length > 0 && <div><dt>Tools</dt><dd>{tools.join(', ')}</dd></div>}
+  </dl>
+
+  <div class="split">
+    <div>
+      <h4>My part</h4>
+      <ul>{myPart.map((item) => <li>{item}</li>)}</ul>
+    </div>
+    {
+      othersPart.length > 0 && (
+        <div>
+          <h4>Done by others</h4>
+          <ul>{othersPart.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      )
+    }
+  </div>
+</aside>
+
+<style>
+  /* Box frame. */
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0 2rem;
+    font-size: 0.95rem;
+  }
+
+  /* Role, team, when and tools in a row that wraps on narrow screens, with small caps labels. */
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem 1.5rem;
+    margin: 0 0 1rem;
+  }
+
+  dt {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  /* My part and done by others as two columns, stacked on phones. */
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  h4 {
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+</style>

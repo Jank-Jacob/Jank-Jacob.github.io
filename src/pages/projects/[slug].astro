@@ -1,0 +1,86 @@
+---
+// Project page template. Astro builds one page per project with body text,
+// at /projects/<slug>/, where the slug is the Markdown file name.
+
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SummaryBox from '../../components/SummaryBox.astro';
+import { getProjects, hasPage, url, type Project } from '../../lib/projects';
+
+// Tells Astro which project pages to build at build time.
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.filter(hasPage).map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<Base title={data.title} description={data.summary}>
+  <article class="prose">
+    <p class="small"><a href={url('/#projects')}>All projects</a></p>
+    <h1>{data.title}</h1>
+    <p class="lead muted">{data.summary}</p>
+    <ul class="tags">{data.tags.map((tag) => <li>{tag}</li>)}</ul>
+
+    {
+      data.cover && (
+        <Image
+          src={data.cover}
+          alt={data.coverAlt ?? ''}
+          widths={[800, 1400]}
+          sizes="(min-width: 42rem) 42rem, 100vw"
+          class="cover"
+        />
+      )
+    }
+
+    <SummaryBox data={data} />
+
+    {/* The Markdown body of the project file. */}
+    <Content />
+
+    {
+      data.videos.length > 0 && (
+        <>
+          <h2>Videos</h2>
+          <ul>
+            {data.videos.map((video) => (
+              <li>
+                <a href={video.url}>{video.title}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  /* Larger summary line under the title, and a full-width rounded cover photo. */
+  article {
+    padding-top: 1rem;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    margin-top: 0;
+  }
+
+  .cover {
+    width: 100%;
+    border-radius: var(--radius);
+    margin-top: 1.5rem;
+  }
+</style>

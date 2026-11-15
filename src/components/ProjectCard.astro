@@ -1,0 +1,108 @@
+---
+// Card for a featured project on the home page: cover photo, title, summary,
+// tags and date. The whole card links to the project page if it has one.
+
+import { Image } from 'astro:assets';
+import { hasPage, url, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, period, tags, cover, coverAlt, draft } = project.data;
+const href = hasPage(project) ? url(`projects/${project.id}/`) : undefined;
+const Wrapper = href ? 'a' : 'div';
+---
+
+<Wrapper class="card" href={href}>
+  {
+    cover ? (
+      <Image
+        src={cover}
+        alt={coverAlt ?? ''}
+        widths={[480, 800]}
+        sizes="(min-width: 48rem) 30rem, 100vw"
+        class="cover"
+      />
+    ) : (
+      <div class="cover placeholder" aria-hidden="true" />
+    )
+  }
+  <div class="body">
+    <h3>
+      {title}
+      {draft && <span class="draft">draft</span>}
+    </h3>
+    <p>{summary}</p>
+    <div class="meta">
+      <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+      <span class="small muted">{period}</span>
+    </div>
+  </div>
+</Wrapper>
+
+<style>
+  /* Card frame: bordered box, accent border on hover when it is a link. */
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s;
+  }
+
+  a.card:hover {
+    border-color: var(--accent);
+  }
+
+  /* Cover photo cropped to 3:2. A grey block stands in when there is no photo. */
+  .cover {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .placeholder {
+    background: var(--tag-bg);
+  }
+
+  /* Text area: summary stretches so tags and date sit at the bottom of every card. */
+  .body {
+    padding: 1rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  h3 {
+    margin: 0 0 0.35rem;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Small orange label, only visible in dev since drafts are not published. */
+  .draft {
+    margin-left: 0.5rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #b45309;
+    vertical-align: middle;
+  }
+</style>

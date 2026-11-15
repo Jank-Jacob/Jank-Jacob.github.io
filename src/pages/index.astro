@@ -1,0 +1,108 @@
+---
+// Home page: intro and contact links, a card grid of featured projects,
+// then a compact list of every other project.
+
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../data/site';
+import { getProjects, hasPage, url } from '../lib/projects';
+
+const projects = await getProjects();
+const featured = projects.filter((project) => project.data.featured);
+const more = projects.filter((project) => !project.data.featured);
+---
+
+<Base>
+  <section class="intro prose">
+    <h1>{site.name}</h1>
+    <p class="tagline">{site.tagline}</p>
+    <p>{site.intro}</p>
+    <p class="links">
+      <a href={url(site.cv)}>CV (PDF)</a>
+      <a href={site.linkedin}>LinkedIn</a>
+      <a href={`mailto:${site.email}`}>Email</a>
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Featured projects</h2>
+    <div class="grid">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  {/* One line per project. Only projects with body text link to a page. */}
+  {
+    more.length > 0 && (
+      <section>
+        <h2 class="section-title">More projects</h2>
+        <ul class="more">
+          {more.map((project) => (
+            <li>
+              <div class="line">
+                {hasPage(project) ? (
+                  <a href={url(`projects/${project.id}/`)}>{project.data.title}</a>
+                ) : (
+                  <strong>{project.data.title}</strong>
+                )}
+                <span class="small muted">{project.data.period}</span>
+              </div>
+              <p class="muted">{project.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  /* Intro: spacing above the name, larger muted tagline, contact links in a row. */
+  .intro {
+    padding-top: 2rem;
+  }
+
+  .tagline {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin-top: 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  /* Featured cards: as many columns as fit at 18rem each, one column on phones. */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* More projects: plain list with dividers, title and date on one line. */
+  .more {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  .more li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .more p {
+    margin: 0.2rem 0 0;
+    font-size: 0.95rem;
+  }
+</style>

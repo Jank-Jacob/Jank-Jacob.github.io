@@ -1,0 +1,101 @@
+---
+// Page shell used by every page: <head> metadata, the header with name and
+// nav links, and the footer. Page content goes in the <slot />.
+
+import '../styles/global.css';
+import { site } from '../data/site';
+import { url } from '../lib/projects';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.tagline } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+---
+
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <header class="site-header container">
+      <a class="site-name" href={url('/')}>{site.name}</a>
+      <nav>
+        <a href={url('/#projects')}>Projects</a>
+        <a href={url(site.cv)}>CV</a>
+        <a href={site.linkedin}>LinkedIn</a>
+        <a href={site.github}>GitHub</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer container small muted">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <span aria-hidden="true">·</span>
+      <a href={site.repo}>Site source on GitHub</a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  /* Header: name on the left, nav on the right, wrapping onto two lines on phones. */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .site-name {
+    font-weight: 650;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  /* Nav links: muted, accent colour on hover. */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  /* Keeps the footer near the bottom on short pages. */
+  main {
+    min-height: 60vh;
+  }
+
+  /* Footer: thin rule above, email and source link on one line. */
+  .site-footer {
+    display: flex;
+    gap: 0.6rem;
+    border-top: 1px solid var(--border);
+    margin-top: 5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+</style>

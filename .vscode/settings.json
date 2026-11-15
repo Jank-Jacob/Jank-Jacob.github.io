@@ -1,0 +1,13 @@
+{
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  "cSpell.language": "en-GB",
+
+  "harper.dialect": "British",
+  "harper.workspaceDictPath": ".vscode/harper-dictionary.txt",
+  // cSpell handles spelling, so CI and the editor use the same word list.
+  "harper.linters.SpellCheck": false,
+  // Headings are sentence case.
+  "harper.linters.UseTitleCase": false
+}
