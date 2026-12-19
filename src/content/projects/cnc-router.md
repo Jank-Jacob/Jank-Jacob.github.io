@@ -1,6 +1,6 @@
 ---
 title: Self-built CNC router
-summary: A PrintNC v3 CNC router, built with my VEXU team, that machined the aluminium structure of our 2023 and 2024 robots.
+summary: An open-source PrintNC v3 router, built with my VEXU team, that cut the aluminium structure of our 2023 and 2024 robots.
 period: 2022 to 2024
 featured: true
 order: 2
@@ -9,46 +9,113 @@ role: Builder, CAM programmer and operator
 team: Assembled with the VEXU team
 tools: [SolidWorks, HSMWorks, GRBL]
 myPart:
-  - Sourced and ordered every component
-  - Assembled the machine with my VEXU teammates
+  - Paid for the machine and sourced every component
+  - Assembled it with my VEXU teammates
   - Did all of the CAM, in HSMWorks inside SolidWorks
-  - Ran the machine, mostly on 6061-T6 aluminium sheet and some polycarbonate sheet
-  - Designed and machined a few custom car parts, intake manifolds and gaskets
+  - Ran the machine, mostly on 6061-T6 aluminium sheet
 othersPart:
-  - The machine is the open PrintNC v3 design. I did not design it.
-  - Jason, Jouveer and Ethan helped assemble it.
+  - The machine design is PrintNC v3, an open-source project
+  - Jason, Jouveer and Ethan helped assemble it
+  - Teammates wired the control cabinet
+  - Jason designed the flywheel plates and the encoder wheel plates
+cover: ../../assets/projects/cnc-router/router.jpg
+coverAlt: The finished CNC router, a blue steel frame with a water-cooled spindle, on a workbench
 videos: []
 draft: true
 ---
 
-## The problem
-
-My VEXU team was building fully custom robots. VEXU did not allow parts cut by outside services such as SendCutSend, so all machining had to be done by the team. We used that as an excuse for a bigger project: building our own CNC router and learning to run it.
-
-## What I did
-
-I decided to buy the parts in September 2022, after the cost estimate had doubled from $3,000 to $6,000. I paid for it myself, since the machine was useful to me outside VEX. The team started building it at the end of October 2022, and it was still being tested at the start of January 2023. I ordered every component, and got three quotes for the steel frame. It was my first real experience of component sourcing, which I later used for the VEXU robots.
-
-The machine has a 2.2 kW water-cooled spindle, a 970 x 610 mm work area and GRBL control, and can cut 6061-T6 aluminium. PrintNC claims 0.1 mm tolerance for the design. I have not measured mine.
-
-I was the only person on the team doing CAM, in HSMWorks inside SolidWorks, and I ran the machine. Together with 3D-printed parts, it produced almost all of the structure of our 2023 and 2024 VEXU robots.
-
-Before I moved to Wellington I also made a few parts for custom cars, fewer than five, including engine air intake manifolds and gaskets. For one of these, an aluminium intake adaptor for a performance engine, I measured the engine, designed the part in SolidWorks, wrote the CAM and machined it [?].
-
-## Decisions and trade-offs
-
-The team chose custom machined 6061-T6 aluminium and 3D printing over standard VEX metal. VEX C-channel is a softer 5052 alloy, and its square holes act as stress concentrators and let parts misalign. VEXPro tube had a four to eight week lead time in NZ, which was too slow for our design cycle.
-
-Running the machine raised its own problems:
-
-- **Reaming.** The spindle's minimum speed is 6000 RPM, but a 3/8 inch reamer in aluminium wants roughly 1500 to 2500 RPM. Bearing holes were cut slightly undersize on the router and reamed by hand.
-- **Flanges on both faces.** The drive panels needed flanged bearing holes on the side a 3-axis router cannot reach. I compared flipping the part, a screw joint, gluing in bearings without flanges and plastic bushings, and chose to flip the part. I re-zeroed it off 7 mm holes already drilled through from the first side.
-- **Throughput.** I set up jobs to cut several parts at once, such as all four remaining chassis panels, to cut down on zeroing and tool changes. Raising the pocketing stepover from 1.2 mm to 3 mm on a 6 mm end mill saved 25 minutes on the flywheel baseplates.
-
 ## Result
 
-The router machined both robots' chassis panels, cross bracing, flywheel plates, roller towers and mounting plates, and aluminium flywheel hubs made from plate left over from the build. By February 2023 I could leave it cutting with little supervision.
+Together with 3D-printed parts, the router made almost all of the structure of our 2023 and 2024 VEXU robots. That included chassis panels, cross bracing, flywheel plates, roller towers and mounting plates. By the middle of February 2023 I could leave it cutting with little supervision.
+
+<figure>
+
+![Aluminium chassis panels, cross braces and a plate engraved with the team name, laid out on the floor](../../assets/projects/cnc-router/chassis-parts.jpg)
+
+<figcaption>Chassis parts for both 2023 robots, February 2023.</figcaption>
+</figure>
+
+I also made a few parts for custom cars, including intake manifolds and gaskets. The thickest was an [aluminium intake adaptor](/projects/intake-adaptor/), machined on both sides.
+
+## Why build one
+
+VEXU did not allow parts cut by outside services such as SendCutSend, so the team had to do its own machining. There were simpler ways to get aluminium parts, but I wanted to build a machine and learn to run it.
+
+The estimate had doubled from $3,000 to $6,000 by the time I committed to it in September 2022. We started on the steel frame at the end of October and were testing at the start of January.
+
+It has a 2.2 kW water-cooled spindle, a 970 x 610 mm work area and GRBL control.
+
+<figure>
+
+![The router spindle above an aluminium plate, with a finished plate and chips on the bed](../../assets/projects/cnc-router/cutting-baseplate.jpg)
+
+<figcaption>Machining the flywheel baseplates. A wider pocketing stepover, 3 mm instead of 1.2 mm on a 6 mm end mill, saved 25 minutes.</figcaption>
+</figure>
+
+## Problems I had to solve
+
+### Reaming with a spindle that is too fast
+
+The wheel bearings needed accurate 3/8 inch holes. Reaming aluminium at that size wants about 1500 to 2500 RPM, and the spindle cannot run below 6000. I cut the holes slightly undersize on the router and we finished them with a reamer in a hand drill.
+
+<figure>
+
+![A hand drill holding a reamer, resting on machined aluminium plates](../../assets/projects/cnc-router/hand-reaming.jpg)
+
+<figcaption>The reamer and the panels it was used on.</figcaption>
+</figure>
+
+### Features on both faces
+
+The inner drive panels needed bearing flanges on the face a 3-axis machine cannot reach. I compared flipping the part with a screw joint, plastic bushings and leaving the flanges out, and chose to flip it. The risk was losing alignment, so I set zero again from 7 mm holes already drilled through from the first side.
+
+### Cuts that were 1.5 mm too shallow
+
+Drilled holes were not breaking through the sheet, although the Z zero looked correct.
+
+<details>
+<summary>How I found the cause</summary>
+
+I first increased the drilling depth, which hid the problem. When the pockets also came out shallow, I went back through the settings. The control software showed the lowest point of the program at -0.12 mm, which was 1.5 mm higher than the CAD model said it should be.
+
+The CAM origin was set to the middle of the stock height instead of the top. The software was treating zero as halfway down the sheet, while I was setting zero on its surface. I corrected the origin and cut the pockets again at the right depth.
+
+</details>
+
+### Too much time spent on setup
+
+Zeroing and tool changes took a lot of the time on each part, so I started cutting several parts in one job.
+
+<figure>
+
+![Six small aluminium plates with triangular cut-outs, cut from one sheet and still screwed to the MDF bed](../../assets/projects/cnc-router/six-plates.jpg)
+
+<figcaption>Six plates cut from one sheet, held by screws through their own holes. Jason designed them for sprung, unpowered tracking wheels with encoders, to measure the position of the robot. I did the CAM and machining. We left them off the robots because we were short of time and space.</figcaption>
+</figure>
+
+<details>
+<summary>Cutting four chassis panels at once</summary>
+
+The panels were almost as tall as the stock, so a small alignment error would have cut off part of a panel. I squared each sheet to the machine, measured its position with callipers and moved the parts in the CAD model to match before writing the CAM.
+
+<figure>
+
+![Four aluminium sheets screwed to the MDF bed of the router](../../assets/projects/cnc-router/four-panels.jpg)
+
+<figcaption>Four sheets positioned for one job.</figcaption>
+</figure>
+
+</details>
 
 ## What I would change
 
-TODO
+**Workholding.** Parts are screwed down to an MDF bed. That works for sheet, but bolting each part down is slow. I would give part of the bed T-slots and a fixed vice, or replace the MDF completely. That may also make it possible to use a lubricant.
+
+<figure>
+
+![An aluminium plate held to the MDF bed with screws, with slots cut into it and loose chips around it](../../assets/projects/cnc-router/screwed-to-mdf.jpg)
+
+<figcaption>The current method: screws into MDF, with chips left on the bed.</figcaption>
+</figure>
+
+**Chips and dust.** At the moment someone holds a vacuum next to the cut. Aluminium and wood need different fixes. For aluminium I plan an air blast switched by a solenoid, and later a mist lubricant. For wood and MDF I plan a shroud with a vacuum connection. An enclosure would keep the chips in.
