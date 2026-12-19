@@ -15,7 +15,8 @@ const more = projects.filter((project) => !project.data.featured);
 <Base>
   <section class="intro prose">
     <h1>{site.name}</h1>
-    <p class="tagline">{site.tagline}</p>
+    <p class="job">{site.job}</p>
+    <p class="degree muted">{site.degree}</p>
     <p>{site.intro}</p>
     <p class="links">
       {site.cv && <a href={url(site.cv)}>CV (PDF)</a>}
@@ -57,15 +58,24 @@ const more = projects.filter((project) => !project.data.featured);
 </Base>
 
 <style>
-  /* Intro: spacing above the name, larger muted tagline, contact links in a row. */
+  /* Intro: large name with job and degree directly under it, then the text and contact links. */
   .intro {
-    padding-top: 2rem;
+    padding-top: 2.5rem;
   }
 
-  .tagline {
-    font-size: 1.2rem;
-    color: var(--muted);
-    margin-top: 0;
+  .intro h1 {
+    font-size: 2.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .job {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .degree {
+    margin: 0.1rem 0 1.5rem;
   }
 
   .links {

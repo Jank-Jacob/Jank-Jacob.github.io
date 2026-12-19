@@ -2,7 +2,8 @@
 
 export const site = {
   name: 'Jacob Church',
-  tagline: 'Mechatronics engineer. I have been building competition robots since 2016.',
+  job: 'Mechatronics Engineer at Clutterbot',
+  degree: 'BE (Hons) Mechatronics, University of Auckland',
   intro:
     'I work across mechanical, electrical and software, mostly on robots. Here are some of the things I have designed, built and fixed, with a few hiccups along the way.',
   email: 'jacobchurch.jjc@gmail.com',

@@ -5,6 +5,10 @@ period: "2023"
 featured: true
 order: 4
 tags: [mechanical, software, embedded]
+highlights:
+  - "Printed slightly raised dots with an ordinary inkjet, but not a practical braille page"
+  - "I reverse engineered the printer commands and wrote all of the Python"
+  - "We found out why it fell short: the inks reacted inside the printer, or were too thick to print"
 role: Printer hardware and software
 team: Two students, supervised
 tools: [Python, Epson ESC/P2, Rheometer, Profilometer]

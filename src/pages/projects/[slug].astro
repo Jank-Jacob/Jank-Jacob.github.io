@@ -23,7 +23,8 @@ interface Props {
 
 const { project } = Astro.props;
 const { data } = project;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
+const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
 <Base title={data.title} description={data.summary}>
@@ -46,6 +47,19 @@ const { Content } = await render(project);
     }
 
     <SummaryBox data={data} />
+
+    {/* Marks where the skim-read part ends, with links to each section of the full write-up. */}
+    <section class="detail-start">
+      <h2 id="detail">The detail</h2>
+      <p class="muted">The full write-up, if you want to know how it was done.</p>
+      <ul>
+        {sections.map((section) => (
+          <li>
+            <a href={`#${section.slug}`}>{section.text}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     {/* The Markdown body of the project file. */}
     <Content />
@@ -100,6 +114,31 @@ const { Content } = await render(project);
   .lead {
     font-size: 1.15rem;
     margin-top: 0;
+  }
+
+  /* Start of the write-up: a strong rule, a large heading and a row of section links. */
+  .detail-start {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 3px solid var(--accent);
+  }
+
+  .detail-start h2 {
+    margin: 0;
+    font-size: 1.7rem;
+  }
+
+  .detail-start p {
+    margin: 0.25rem 0 1rem;
+  }
+
+  .detail-start ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .cover {

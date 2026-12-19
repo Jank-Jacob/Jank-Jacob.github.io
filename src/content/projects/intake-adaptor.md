@@ -5,6 +5,10 @@ period: "2024"
 featured: true
 order: 3
 tags: [mechanical, manufacturing]
+highlights:
+  - "Fitted to a custom car, and it worked"
+  - "I did all of it: measuring, design, test prints, CAM and machining"
+  - "The first attempt overheated and failed. I found the cause and changed how I cut it"
 role: Design and machining
 team: Solo
 tools: [SolidWorks, HSMWorks, 3D printing, CNC router]

@@ -21,6 +21,8 @@ const projects = defineCollection({
         tags: z
           .array(z.enum(['mechanical', 'controls', 'electrical', 'embedded', 'manufacturing', 'software']))
           .min(1),
+        // Key points at the top of the project page, for readers who only skim.
+        highlights: z.array(z.string()).max(4).default([]),
         role: z.string(),
         team: z.string(),
         tools: z.array(z.string()).default([]),

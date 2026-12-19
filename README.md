@@ -20,6 +20,7 @@ The repo includes VS Code settings and recommended extensions (Astro, Code Spell
 Copy `src/content/projects/_template.md` to `<slug>.md` in the same folder. The page is served at `/projects/<slug>/`.
 
 - `featured: true` puts it in the card grid on the home page. Otherwise it is listed under "More projects".
+- `highlights` are the key points in the box at the top of the page. The Markdown body is the detail below it.
 - A project with no body text is listed without a page of its own.
 - Images go in `src/assets/projects/<slug>/` and are resized at build time.
 - Drafts only show in `npm run dev`.

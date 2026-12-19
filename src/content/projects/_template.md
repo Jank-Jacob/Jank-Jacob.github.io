@@ -5,6 +5,7 @@ period:
 featured: false
 order: 100
 tags: [] # mechanical, controls, electrical, embedded, manufacturing, software
+highlights: []
 role:
 team:
 tools: []

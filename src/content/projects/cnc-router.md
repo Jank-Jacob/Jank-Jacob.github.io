@@ -5,6 +5,10 @@ period: 2022 to 2024
 featured: true
 order: 2
 tags: [mechanical, manufacturing]
+highlights:
+  - "With 3D-printed parts, it made almost all of the structure of our 2023 and 2024 robots"
+  - "Frame started in late October 2022, and testing by early January 2023"
+  - "I did all of the CAM and ran the machine"
 role: Builder, CAM programmer and operator
 team: Assembled with the VEXU team
 tools: [SolidWorks, HSMWorks, GRBL]

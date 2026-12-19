@@ -1,6 +1,6 @@
 ---
-// Box at the top of a project page with role, team, period and tools,
-// then what I did and what others did side by side.
+// Box at the top of a project page for readers who only skim: key points,
+// then role, team, period and tools, then what I did and what others did.
 
 import type { Project } from '../lib/projects';
 
@@ -8,10 +8,19 @@ interface Props {
   data: Project['data'];
 }
 
-const { role, team, period, tools, myPart, othersPart } = Astro.props.data;
+const { highlights, role, team, period, tools, myPart, othersPart } = Astro.props.data;
 ---
 
 <aside class="summary">
+  {
+    highlights.length > 0 && (
+      <>
+        <h2>In short</h2>
+        <ul class="highlights">{highlights.map((item) => <li>{item}</li>)}</ul>
+      </>
+    )
+  }
+
   <dl>
     <div><dt>Role</dt><dd>{role}</dd></div>
     <div><dt>Team</dt><dd>{team}</dd></div>
@@ -44,6 +53,22 @@ const { role, team, period, tools, myPart, othersPart } = Astro.props.data;
     padding: 1.1rem 1.25rem;
     margin: 1.5rem 0 2rem;
     font-size: 0.95rem;
+  }
+
+  /* Key points: larger text than the rest of the box. */
+  h2 {
+    margin: 0 0 0.6rem;
+  }
+
+  .highlights {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.1rem;
+  }
+
+  .highlights li + li {
+    margin-top: 0.4rem;
   }
 
   /* Role, team, when and tools in a row that wraps on narrow screens, with small caps labels. */
