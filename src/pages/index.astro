@@ -18,7 +18,7 @@ const more = projects.filter((project) => !project.data.featured);
     <p class="tagline">{site.tagline}</p>
     <p>{site.intro}</p>
     <p class="links">
-      <a href={url(site.cv)}>CV (PDF)</a>
+      {site.cv && <a href={url(site.cv)}>CV (PDF)</a>}
       <a href={site.linkedin}>LinkedIn</a>
       <a href={`mailto:${site.email}`}>Email</a>
     </p>

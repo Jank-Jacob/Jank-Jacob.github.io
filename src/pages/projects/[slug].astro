@@ -28,7 +28,7 @@ const { Content } = await render(project);
 
 <Base title={data.title} description={data.summary}>
   <article class="prose">
-    <p class="small"><a href={url('/#projects')}>All projects</a></p>
+    <a class="back" href={url('/#projects')}><span aria-hidden="true">&larr;</span> All projects</a>
     <h1>{data.title}</h1>
     <p class="lead muted">{data.summary}</p>
     <ul class="tags">{data.tags.map((tag) => <li>{tag}</li>)}</ul>
@@ -64,13 +64,37 @@ const { Content } = await render(project);
         </>
       )
     }
+
+    <a class="back end" href={url('/#projects')}><span aria-hidden="true">&larr;</span> All projects</a>
   </article>
 </Base>
 
 <style>
   /* Larger summary line under the title, and a full-width rounded cover photo. */
   article {
-    padding-top: 1rem;
+    padding-top: 2rem;
+  }
+
+  /* Back button above the title and again at the end of the page. */
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .back.end {
+    margin: 3rem 0 0;
   }
 
   .lead {

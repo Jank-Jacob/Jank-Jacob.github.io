@@ -1,34 +1,23 @@
 /* Global styles: colour and size tokens, base typography, and shared
    classes used across pages (container widths, tags, section titles). */
 
-/* Light theme colours, fonts, text width and page width. */
+/* Dark colours for every visitor, plus fonts, text width and page width. */
 :root {
-  --bg: #fbfbfa;
-  --surface: #ffffff;
-  --text: #1c1d1f;
-  --muted: #5d6168;
-  --border: #e3e4e6;
-  --accent: #1f5f8b;
-  --tag-bg: #eef2f5;
+  color-scheme: dark;
+
+  --bg: #141517;
+  --surface: #1b1d20;
+  --text: #e6e7e9;
+  --muted: #9ca1a9;
+  --border: #2c2f34;
+  --accent: #7db8e0;
+  --tag-bg: #23272c;
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --measure: 42rem;
   --wide: 64rem;
   --radius: 6px;
-}
-
-/* Dark theme colours, used when the visitor's system is set to dark. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141517;
-    --surface: #1b1d20;
-    --text: #e6e7e9;
-    --muted: #9ca1a9;
-    --border: #2c2f34;
-    --accent: #7db8e0;
-    --tag-bg: #23272c;
-  }
 }
 
 /* Base element styles: sizing, body text, links, images and headings. */
@@ -40,6 +29,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Keeps linked sections clear of the sticky header. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -103,6 +94,36 @@ code {
 .prose img {
   border-radius: var(--radius);
   margin: 1.5rem 0;
+}
+
+/* Photos with captions: the caption sits close under the image, in small muted text. */
+.prose figure {
+  margin: 1.5rem 0;
+}
+
+.prose figure p,
+.prose figure img {
+  margin: 0;
+}
+
+.prose figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Expandable sections: a bordered box with a clickable summary line. */
+.prose details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0.6rem 1rem;
+  margin: 1rem 0;
+}
+
+.prose summary {
+  cursor: pointer;
+  color: var(--accent);
 }
 
 /* Small text helpers. */

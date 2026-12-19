@@ -27,14 +27,16 @@ const fullTitle = title ? `${title} | ${site.name}` : site.name;
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
   <body>
-    <header class="site-header container">
-      <a class="site-name" href={url('/')}>{site.name}</a>
-      <nav>
-        <a href={url('/#projects')}>Projects</a>
-        <a href={url(site.cv)}>CV</a>
-        <a href={site.linkedin}>LinkedIn</a>
-        <a href={site.github}>GitHub</a>
-      </nav>
+    <header class="site-header">
+      <div class="bar container">
+        <a class="site-name" href={url('/')}>{site.name}</a>
+        <nav>
+          <a href={url('/#projects')}>Projects</a>
+          {site.cv && <a href={url(site.cv)}>CV</a>}
+          <a href={site.linkedin}>LinkedIn</a>
+          <a href={site.github}>GitHub</a>
+        </nav>
+      </div>
     </header>
 
     <main class="container">
@@ -50,15 +52,24 @@ const fullTitle = title ? `${title} | ${site.name}` : site.name;
 </html>
 
 <style>
-  /* Header: name on the left, nav on the right, wrapping onto two lines on phones. */
+  /* Header: full-width strip that stays at the top of the window while scrolling. */
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Name on the left, nav on the right, wrapping onto two lines on narrow phones. */
+  .bar {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
+    gap: 0.25rem 1.5rem;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
   }
 
   .site-name {
