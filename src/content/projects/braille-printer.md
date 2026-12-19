@@ -19,7 +19,7 @@ othersPart:
 cover: ../../assets/projects/braille-printer/braille-dots.jpg
 coverAlt: Rows of small white raised dots on black paper
 videos: []
-draft: true
+draft: false
 ---
 
 ## Result

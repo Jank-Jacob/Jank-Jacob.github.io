@@ -21,7 +21,7 @@ othersPart:
 cover: ../../assets/projects/cnc-router/router.jpg
 coverAlt: The finished CNC router, a blue steel frame with a water-cooled spindle, on a workbench
 videos: []
-draft: true
+draft: false
 ---
 
 ## Result

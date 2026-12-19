@@ -17,7 +17,7 @@ myPart:
 cover: ../../assets/projects/intake-adaptor/finished.jpg
 coverAlt: The finished aluminium adaptor held in one hand, showing a tapered bore and two sets of bolt holes
 videos: []
-draft: true
+draft: false
 ---
 
 ## Result
