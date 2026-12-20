@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jank-jacob.github.io/sitemap.xml
