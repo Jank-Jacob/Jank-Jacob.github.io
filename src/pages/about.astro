@@ -40,6 +40,42 @@ import { url } from '../lib/projects';
       things is less fun with no one else involved. The part I put off is cable management.
     </p>
 
+    <h2>What I can do</h2>
+    <dl class="skills">
+      <dt>Mechanical design</dt>
+      <dd>
+        SolidWorks, engineering drawings and pneumatics. I designed the drive, chassis and pneumatics of the{' '}
+        <a href={url('/projects/vexu-2022-23/')}>2023 VEXU robots</a>.
+      </dd>
+
+      <dt>Machining and 3D printing</dt>
+      <dd>
+        HSMWorks CAM and 3-axis CNC, mostly in aluminium. I did all of the CAM for{' '}
+        <a href={url('/projects/cnc-router/')}>the router</a>, and made a{' '}
+        <a href={url('/projects/intake-adaptor/')}>two-sided intake adaptor</a> on it after checking the fit with 3D
+        prints.
+      </dd>
+
+      <dt>Python</dt>
+      <dd>
+        I reverse engineered the commands of an inkjet printer and wrote the code that made it{' '}
+        <a href={url('/projects/braille-printer/')}>print raised braille</a>.
+      </dd>
+
+      <dt>Embedded software and control</dt>
+      <dd>
+        C++ on STM32, PID, motion profiles, ROS 2 and Linux. Most of this is from my job at Clutterbot, so it does not
+        have a project page. I also wrote all of the code for my high school robots.
+      </dd>
+
+      <dt>Finding faults</dt>
+      <dd>
+        I traced the causes of{' '}
+        <a href={url('/projects/cnc-router/')}>cuts that came out 1.5 mm too shallow</a> and{' '}
+        <a href={url('/projects/intake-adaptor/')}>a cutter that kept overheating</a>.
+      </dd>
+    </dl>
+
     <h2>What is next</h2>
     <p>
       I want to work on something complex, in robotics or aerospace. In my own time I want to upgrade the router, build a
@@ -60,6 +96,15 @@ import { url } from '../lib/projects';
     float: right;
     width: 15rem;
     margin: 0 0 1.5rem 2rem;
+  }
+
+  /* Skills list: each skill in bold with its evidence underneath. */
+  .skills dt {
+    font-weight: 700;
+  }
+
+  .skills dd {
+    margin: 0.15rem 0 1.1rem;
   }
 
   @media (max-width: 40rem) {
