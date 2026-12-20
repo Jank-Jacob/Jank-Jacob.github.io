@@ -1,23 +1,39 @@
 /* Global styles: colour and size tokens, base typography, and shared
    classes used across pages (container widths, tags, section titles). */
 
+/* Fonts served from the site: Saira for text, Saira Condensed for large headings. */
+@font-face {
+  font-family: Saira;
+  src: url('../assets/fonts/saira.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Saira Condensed';
+  src: url('../assets/fonts/saira-condensed-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
 /* Dark colours for every visitor, plus fonts, text width and page width. */
 :root {
   color-scheme: dark;
 
-  --bg: #141517;
-  --surface: #1b1d20;
-  --text: #e6e7e9;
-  --muted: #9ca1a9;
-  --border: #2c2f34;
-  --accent: #7db8e0;
-  --tag-bg: #23272c;
+  --bg: #161718;
+  --surface: #2a2c2e;
+  --text: #eceae6;
+  --muted: #bdbbb6;
+  --border: #4a4d50;
+  --accent: #eceae6;
+  --tag-bg: #3a3d40;
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-heading: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: Saira, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --measure: 42rem;
-  --wide: 64rem;
-  --radius: 6px;
+  --wide: 70rem;
+  --radius: 10px;
 }
 
 /* Base element styles: sizing, body text, links, images and headings. */
@@ -35,7 +51,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg) url("../assets/texture.svg");
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
@@ -61,12 +77,15 @@ h3 {
 }
 
 h1 {
-  font-size: 2rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 2.75rem;
+  line-height: 1.05;
   margin: 0 0 0.5rem;
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   margin: 2.5rem 0 0.75rem;
 }
 
@@ -104,6 +123,14 @@ code {
 .prose figure p,
 .prose figure img {
   margin: 0;
+}
+
+/* Short clips inside a write-up, sized like the photos. */
+.prose video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
 }
 
 .prose figcaption {
@@ -153,12 +180,11 @@ code {
   font-size: 0.8rem;
 }
 
-/* Small uppercase labels above home page sections. */
+/* Large headings above home page sections. */
 .section-title {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  font-weight: 600;
-  margin: 3rem 0 1rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 2.3rem;
+  line-height: 1.1;
+  margin: 3.5rem 0 1.25rem;
 }

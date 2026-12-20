@@ -41,6 +41,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
           alt={data.coverAlt ?? ''}
           widths={[800, 1400]}
           sizes="(min-width: 42rem) 42rem, 100vw"
+          loading="eager"
           class="cover"
         />
       )

@@ -39,6 +39,8 @@ const fullTitle = title ? `${title} | ${site.name}` : site.name;
       </div>
     </header>
 
+    <slot name="banner" />
+
     <main class="container">
       <slot />
     </main>
@@ -57,8 +59,7 @@ const fullTitle = title ? `${title} | ${site.name}` : site.name;
     position: sticky;
     top: 0;
     z-index: 10;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
+    background: var(--surface);
   }
 
   /* Name on the left, nav on the right, wrapping onto two lines on narrow phones. */
@@ -78,7 +79,7 @@ const fullTitle = title ? `${title} | ${site.name}` : site.name;
     text-decoration: none;
   }
 
-  /* Nav links: muted, accent colour on hover. */
+  /* Nav links: underlined on hover. */
   nav {
     display: flex;
     flex-wrap: wrap;
@@ -87,12 +88,12 @@ const fullTitle = title ? `${title} | ${site.name}` : site.name;
   }
 
   nav a {
-    color: var(--muted);
+    color: var(--text);
     text-decoration: none;
   }
 
   nav a:hover {
-    color: var(--accent);
+    text-decoration: underline;
   }
 
   /* Keeps the footer near the bottom on short pages. */

@@ -6,7 +6,8 @@
     "dist",
     ".astro",
     "package-lock.json",
-    "LICENSE"
+    "LICENSE",
+    "*.svg"
   ],
   "words": [
     "Clutterbot",
@@ -20,6 +21,7 @@
     "Mechatronics",
     "Onshape",
     "profilometer",
+    "Saira",
     "stepover",
     "Taguchi",
     "toolpath",
