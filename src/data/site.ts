@@ -7,7 +7,8 @@ export const site = {
   // Opening line above the name on the home page, then the line under the job and degree.
   hook: 'A short time ago, in a workshop not too far away...',
   intro: 'Commanded a ragtag team, built robots, faced disasters head on, and learnt a thing or two along the way.',
-  // Shown in search results and link previews.
+  // Home page title and description, shown in search results and link previews.
+  homeTitle: 'Jacob Church, Mechatronics Engineer',
   description: 'Robots, a self-built CNC router and other projects I have designed, built and fixed.',
   email: 'jacobchurch.jjc@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jacobjchurch/',
