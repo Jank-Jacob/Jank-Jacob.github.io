@@ -27,6 +27,7 @@ const more = projects.filter((project) => !project.data.featured);
       class="banner-photo"
     />
     <div class="banner-text container">
+      <p class="hook">{site.hook}</p>
       <h1>{site.name}</h1>
       <p class="job">{site.job}</p>
       <p class="degree">{site.degree}</p>
@@ -39,6 +40,7 @@ const more = projects.filter((project) => !project.data.featured);
       {site.cv && <a href={url(site.cv)}>CV (PDF)</a>}
       <a href={site.linkedin}>LinkedIn</a>
       <a href={`mailto:${site.email}`}>Email</a>
+      <a href={url('/about/')}>About me</a>
     </p>
   </section>
 
@@ -82,6 +84,8 @@ const more = projects.filter((project) => !project.data.featured);
     align-items: end;
     min-height: min(40rem, 74vh);
     overflow: hidden;
+    /* Solid, so no stars show through the faded photo. */
+    background: var(--bg);
   }
 
   .banner-photo {
@@ -92,7 +96,7 @@ const more = projects.filter((project) => !project.data.featured);
     object-fit: cover;
     object-position: 60% 66%;
     /* Fades the photo out, so the page texture carries on behind the text. */
-    mask-image: linear-gradient(0deg, transparent, rgb(0 0 0 / 15%) 24%, #000 62%), linear-gradient(90deg, rgb(0 0 0 / 50%), #000 55%);
+    mask-image: linear-gradient(0deg, transparent, rgb(0 0 0 / 15%) 28%, #000 72%), linear-gradient(90deg, rgb(0 0 0 / 50%), #000 55%);
     mask-composite: intersect;
   }
 
@@ -101,7 +105,17 @@ const more = projects.filter((project) => !project.data.featured);
     z-index: 1;
     width: 100%;
     padding-top: 2rem;
-    padding-bottom: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  /* Opening line: pale blue like a film opening card, and about as wide as the name on large screens. */
+  .hook {
+    margin: 0 0 0.75rem;
+    color: #9fd3e6;
+    font-size: clamp(1.1rem, 1.94vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.3;
+    text-shadow: 0 0 0.4rem #000, 0 0 1rem #000;
   }
 
   h1 {

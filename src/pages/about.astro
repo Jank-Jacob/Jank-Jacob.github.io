@@ -1,0 +1,72 @@
+---
+// About page: how I got into robotics, how I like to work and what is next.
+
+import { Image } from 'astro:assets';
+import headshot from '../assets/about/headshot.jpg';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/projects';
+---
+
+<Base title="About" description="How I got into robotics, why I stuck with it, and what I want to make next.">
+  <article class="prose">
+    <Image src={headshot} alt="Jacob Church" width={400} loading="eager" class="headshot" />
+    <h1>About me</h1>
+
+    <p>
+      I got into robotics through a holiday programme my grandmother signed me up to. I stuck with it because I liked
+      winning. I liked the strategising, designing unique solutions and catching other teams off guard. Trying to best
+      the other top teams in New Zealand meant the robots were always evolving, and I liked seeing how far they had come.
+    </p>
+
+    <h2>Keep it simple when I need to, challenge myself when I can</h2>
+    <p>
+      When one of our robots needed a pulley, we ran fishing line through a piece of
+      Teflon tube in a 3D print instead, and it did the job.
+    </p>
+    <p>
+      When there is room to, I would rather learn something. There were easier ways to build the{' '}
+      <a href={url('/projects/vexu-2022-23/')}>2023 robots</a> than{' '}
+      <a href={url('/projects/cnc-router/')}>building a CNC router</a> first, but VEX was an excuse to pick up skills I
+      would use later, and to make something I could be proud of and show off.
+    </p>
+    <p>
+      I enjoy coming up with a solution no one else thought of. I also read the rules closely, and like to poke holes in
+      the oversights.
+    </p>
+
+    <h2>Working with other people</h2>
+    <p>
+      Engineering is a social thing for me. I like having at least one other person to bounce ideas off, and making
+      things is less fun with no one else involved. The part I put off is cable management.
+    </p>
+
+    <h2>What is next</h2>
+    <p>
+      I want to work on something complex, in robotics or aerospace. In my own time I want to upgrade the router, build a
+      custom drone, and set up a workshop to keep making things in. I also want to take more photos and videos of my
+      projects, because I wish I had more of the old ones.
+    </p>
+    <p>Away from engineering I like biking, hiking, flying and gliding, reading, games and being around friends.</p>
+  </article>
+</Base>
+
+<style>
+  article {
+    padding-top: 2rem;
+  }
+
+  /* Photo of me: beside the first paragraphs, or above the title on phones. */
+  .headshot {
+    float: right;
+    width: 15rem;
+    margin: 0 0 1.5rem 2rem;
+  }
+
+  @media (max-width: 40rem) {
+    .headshot {
+      float: none;
+      width: 11rem;
+      margin: 0 0 1.5rem;
+    }
+  }
+</style>
