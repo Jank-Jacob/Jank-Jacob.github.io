@@ -14,6 +14,6 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/jacobjchurch/',
   github: 'https://github.com/Jank-Jacob',
   repo: 'https://github.com/Jank-Jacob/Jank-Jacob.github.io',
-  // Set to 'cv.pdf' once public/cv.pdf exists. The CV links are hidden while this is empty.
-  cv: '',
+  // File in public/. The CV links are hidden while this is empty.
+  cv: 'cv.pdf',
 };
