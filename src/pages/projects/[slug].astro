@@ -27,7 +27,7 @@ const { Content, headings } = await render(project);
 const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
-<Base title={data.title} description={data.summary}>
+<Base title={data.title} description={data.summary} image={data.cover}>
   <article class="prose">
     <a class="back" href={url('/#projects')}><span aria-hidden="true">&larr;</span> All projects</a>
     <h1>{data.title}</h1>

@@ -2,6 +2,9 @@
 // Page shell used by every page: <head> metadata, the header with name and
 // nav links, and the footer. Page content goes in the <slot />.
 
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import defaultPreview from '../assets/home/chassis-parts-on-router.jpg';
 import '../styles/global.css';
 import { site } from '../data/site';
 import { url } from '../lib/projects';
@@ -9,10 +12,15 @@ import { url } from '../lib/projects';
 interface Props {
   title?: string;
   description?: string;
+  // Picture shown when a link to the page is shared. SVGs are not supported there, so they use the default photo.
+  image?: ImageMetadata;
 }
 
-const { title, description = `${site.name}, ${site.job}. ${site.description}` } = Astro.props;
+const { title, description = `${site.name}, ${site.job}. ${site.description}`, image } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.homeTitle;
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const previewSource = image && image.format !== 'svg' ? image : defaultPreview;
+const preview = await getImage({ src: previewSource, width: Math.min(1200, previewSource.width), format: 'jpg' });
 ---
 
 <!doctype html>
@@ -24,7 +32,11 @@ const fullTitle = title ? `${title} | ${site.name}` : site.homeTitle;
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={pageUrl} />
   </head>
   <body>
     <header class="site-header">
