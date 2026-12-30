@@ -3,7 +3,7 @@ title: Aluminium intake adaptor
 summary: An adaptor joining a throttle body to an intake manifold on a custom car. I measured, designed and machined it on my own router.
 period: "2024"
 featured: true
-order: 3
+order: 4
 tags: [mechanical, manufacturing]
 highlights:
   - "Fitted to a custom car, and it worked"

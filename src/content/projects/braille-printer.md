@@ -2,8 +2,8 @@
 title: Raised braille from a desktop inkjet printer
 summary: Final-year research on printing raised braille with a low-cost inkjet. I wrote Python that controlled the printer directly, layer by layer.
 period: "2023"
-featured: true
-order: 4
+featured: false
+order: 32
 tags: [mechanical, software, embedded]
 highlights:
   - "Printed slightly raised dots with an ordinary inkjet, but not a practical braille page"
