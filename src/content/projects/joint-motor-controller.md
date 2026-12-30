@@ -44,9 +44,9 @@ Each joint has a motor, a gearbox and a Hall effect absolute encoder (a sensor t
 
 <figure>
 
-<video src="/videos/arm-joint-1kg.mp4" poster="/videos/arm-joint-1kg.jpg" width="700" height="620" autoplay muted loop playsinline controls aria-label="A joint on a wooden test stand swinging an arm with a 1 kg weight up and down"></video>
+<video src="/videos/arm-joint.mp4" poster="/videos/arm-joint.jpg" width="700" height="620" autoplay muted loop playsinline controls aria-label="A joint on a wooden test stand swinging an arm with a 0.5 kg weight up and down"></video>
 
-<figcaption>One joint moving 1 kg at the end of a 200 mm arm, about 2 N·m of gravity load.</figcaption>
+<figcaption>One joint moving 0.5 kg at the end of a 200 mm arm, about 1 N·m of gravity load.</figcaption>
 </figure>
 
 Control is a PID feedback loop at up to 500 Hz. Holding a joint against gravity takes a torque that changes with its angle, so the firmware calculates that torque and the PID only corrects what is left. A trajectory limiter shapes each move to a maximum velocity and acceleration.

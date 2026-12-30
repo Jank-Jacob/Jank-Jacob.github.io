@@ -19,7 +19,7 @@ myPart:
   - Wrote the firmware and interface library for the third version, and moved the rig software onto them
 othersPart:
   - An intern I managed wrote much of the test software for the first version
-cover: ../../assets/projects/joint-motor-controller/joint-1kg.jpg
+cover: ../../assets/projects/joint-motor-controller/joint-on-stand.jpg
 coverAlt: A joint on a wooden test stand, with a disc weight on the end of its arm
 videos: []
 draft: false
