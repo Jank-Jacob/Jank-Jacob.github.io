@@ -84,6 +84,17 @@ const sections = headings.filter((heading) => heading.depth === 2);
   </article>
 </Base>
 
+<script>
+  // Links each captioned image to its full-size file, so diagrams can be opened and zoomed on a phone.
+  for (const image of document.querySelectorAll<HTMLImageElement>('.prose figure img')) {
+    const link = document.createElement('a');
+    link.href = image.src;
+    link.className = 'full-size';
+    image.replaceWith(link);
+    link.append(image);
+  }
+</script>
+
 <style>
   /* Larger summary line under the title, and a full-width rounded cover photo. */
   article {

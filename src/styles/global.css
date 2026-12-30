@@ -133,6 +133,24 @@ code {
   margin: 0;
 }
 
+/* Captioned images that open full size, with a hint on screens too narrow to read a diagram. */
+.prose .full-size {
+  display: block;
+  cursor: zoom-in;
+  text-decoration: none;
+}
+
+@media (max-width: 42rem) {
+  .prose .full-size::after {
+    content: 'Tap to open full size';
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-decoration: underline;
+  }
+}
+
 /* Short clips inside a write-up, sized like the photos. */
 .prose video {
   display: block;
