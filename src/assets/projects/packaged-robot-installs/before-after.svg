@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 370" width="840" height="370" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" role="img"><title>Robot setup by hand, from packages and with the production rigs</title><defs><marker id="arrow-0aac23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0aac23"/></marker><marker id="arrow-338ced" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#338ced"/></marker><marker id="arrow-bdbbb6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bdbbb6"/></marker><marker id="arrow-e76624" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker><marker id="arrow-eceae6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#eceae6"/></marker></defs><rect width="840" height="370" fill="#1f2122"/><text x="20" y="32" fill="#eceae6" font-size="16" text-anchor="start" font-weight="bold">First generation, by hand</text>
+<rect x="20" y="48" width="170" height="62" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="105.0" y="74.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Clone and build</text>
+<text x="105.0" y="93.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">all the source</text>
+<polyline points="190,79 216,79" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="216" y="48" width="170" height="62" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="301.0" y="74.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Replace system</text>
+<text x="301.0" y="93.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">libraries by hand</text>
+<polyline points="386,79 412,79" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="412" y="48" width="170" height="62" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="497.0" y="74.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Calibrate and</text>
+<text x="497.0" y="93.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">configure by hand</text>
+<polyline points="582,79 608,79" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="608" y="48" width="212" height="62" rx="8" fill="#2a2c2e" stroke="#e76624" stroke-width="2"/>
+<text x="714.0" y="74.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="bold">About a week</text>
+<text x="714.0" y="93.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">trained engineer</text>
+<text x="20" y="150" fill="#eceae6" font-size="16" text-anchor="start" font-weight="bold">First generation, from packages</text>
+<rect x="20" y="166" width="170" height="62" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="105.0" y="192.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Certificate</text>
+<text x="105.0" y="211.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">and identity</text>
+<polyline points="190,197 216,197" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="216" y="166" width="170" height="62" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="301.0" y="192.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Install the</text>
+<text x="301.0" y="211.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">meta package</text>
+<polyline points="386,197 412,197" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="412" y="166" width="170" height="62" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="497.0" y="192.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Set the</text>
+<text x="497.0" y="211.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">joint zeros</text>
+<polyline points="582,197 608,197" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="608" y="166" width="212" height="62" rx="8" fill="#2a2c2e" stroke="#0aac23" stroke-width="2"/>
+<text x="714.0" y="192.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="bold">About two hours</text>
+<text x="714.0" y="211.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">technician</text>
+<text x="20" y="268" fill="#eceae6" font-size="16" text-anchor="start" font-weight="bold">Latest generation, production rigs</text>
+<rect x="20" y="284" width="170" height="62" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="105.0" y="310.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Flash the</text>
+<text x="105.0" y="329.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">image</text>
+<polyline points="190,315 216,315" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="216" y="284" width="170" height="62" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="301.0" y="310.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Identity, certificate,</text>
+<text x="301.0" y="329.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">WiFi, Docker</text>
+<polyline points="386,315 412,315" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="412" y="284" width="170" height="62" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="497.0" y="310.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Install</text>
+<text x="497.0" y="329.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">the stack</text>
+<polyline points="582,315 608,315" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="608" y="284" width="212" height="62" rx="8" fill="#2a2c2e" stroke="#0aac23" stroke-width="2"/>
+<text x="714.0" y="310.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="bold">A few prompts</text>
+<text x="714.0" y="329.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">30 min flash</text></svg>
