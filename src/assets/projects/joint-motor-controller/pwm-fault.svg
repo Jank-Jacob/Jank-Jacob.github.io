@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 425" width="840" height="425" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" role="img"><title>Why the full-power fault only appeared on a warm restart</title><defs><marker id="arrow-0aac23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0aac23"/></marker><marker id="arrow-338ced" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#338ced"/></marker><marker id="arrow-bdbbb6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bdbbb6"/></marker><marker id="arrow-e76624" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker><marker id="arrow-eceae6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#eceae6"/></marker></defs><rect width="840" height="425" fill="#1f2122"/><text x="20" y="32" fill="#eceae6" font-size="16" text-anchor="start" font-weight="bold">Cold start: power switched on</text>
+<text x="20" y="70" fill="#eceae6" font-size="14" text-anchor="start" font-weight="normal">Processor</text>
+<rect x="200" y="50" width="358" height="30" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="380.0" y="70" fill="#bdbbb6" font-size="13" text-anchor="middle" font-weight="normal">starting up</text>
+<rect x="560" y="50" width="258" height="30" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="690.0" y="70" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">firmware running</text>
+<text x="20" y="108" fill="#eceae6" font-size="14" text-anchor="start" font-weight="normal">PWM pin</text>
+<rect x="200" y="88" width="358" height="30" rx="8" fill="#e76624" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="380.0" y="108" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">low, which meant 100% duty</text>
+<rect x="560" y="88" width="258" height="30" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="690.0" y="108" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">set by firmware</text>
+<text x="20" y="146" fill="#eceae6" font-size="14" text-anchor="start" font-weight="normal">24 V motor supply</text>
+<rect x="200" y="126" width="398" height="30" rx="8" fill="#1f2122" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="400.0" y="146" fill="#bdbbb6" font-size="13" text-anchor="middle" font-weight="normal">still rising</text>
+<rect x="600" y="126" width="218" height="30" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="710.0" y="146" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">on</text>
+<text x="200" y="186" fill="#0aac23" font-size="15" text-anchor="start" font-weight="bold">Safe: the motor has no power while the pin is low</text>
+<text x="20" y="222" fill="#eceae6" font-size="16" text-anchor="start" font-weight="bold">Warm restart after a crash</text>
+<text x="20" y="260" fill="#eceae6" font-size="14" text-anchor="start" font-weight="normal">Processor</text>
+<rect x="200" y="240" width="358" height="30" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="380.0" y="260" fill="#bdbbb6" font-size="13" text-anchor="middle" font-weight="normal">starting up</text>
+<rect x="560" y="240" width="258" height="30" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="690.0" y="260" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">firmware running</text>
+<text x="20" y="298" fill="#eceae6" font-size="14" text-anchor="start" font-weight="normal">PWM pin</text>
+<rect x="200" y="278" width="358" height="30" rx="8" fill="#e76624" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="380.0" y="298" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">low, which meant 100% duty</text>
+<rect x="560" y="278" width="258" height="30" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="690.0" y="298" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">set by firmware</text>
+<text x="20" y="336" fill="#eceae6" font-size="14" text-anchor="start" font-weight="normal">24 V motor supply</text>
+<rect x="200" y="316" width="618" height="30" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="510.0" y="336" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">already on</text>
+<text x="200" y="376" fill="#e76624" font-size="15" text-anchor="start" font-weight="bold">Full power for about 2 s, ignoring every stop command</text>
+<line x1="560" y1="46" x2="560" y2="164" stroke="#bdbbb6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="560" y1="236" x2="560" y2="354" stroke="#bdbbb6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="200" y1="396" x2="560" y2="396" stroke="#bdbbb6" stroke-width="1.5"/>
+<line x1="200" y1="390" x2="200" y2="402" stroke="#bdbbb6" stroke-width="1.5"/>
+<line x1="560" y1="390" x2="560" y2="402" stroke="#bdbbb6" stroke-width="1.5"/>
+<text x="380.0" y="414" fill="#bdbbb6" font-size="13" text-anchor="middle" font-weight="normal">start-up, about 2 s</text></svg>

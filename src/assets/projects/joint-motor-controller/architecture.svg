@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" width="840" height="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" role="img"><title>Motor controller architecture, from the Linux computer to the joint</title><defs><marker id="arrow-0aac23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0aac23"/></marker><marker id="arrow-338ced" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#338ced"/></marker><marker id="arrow-bdbbb6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bdbbb6"/></marker><marker id="arrow-e76624" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker><marker id="arrow-eceae6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#eceae6"/></marker></defs><rect width="840" height="400" fill="#1f2122"/><rect x="20" y="30" width="200" height="340" rx="8" fill="#1f2122" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="120" y="58" fill="#eceae6" font-size="16" text-anchor="middle" font-weight="bold">Linux computer</text>
+<rect x="35" y="80" width="170" height="60" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="120.0" y="105.75" fill="#eceae6" font-size="15" text-anchor="middle" font-weight="normal">Client library</text>
+<text x="120.0" y="124.75" fill="#eceae6" font-size="15" text-anchor="middle" font-weight="normal">C++ and Python</text>
+<rect x="35" y="170" width="170" height="70" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="120.0" y="200.75" fill="#eceae6" font-size="15" text-anchor="middle" font-weight="normal">Tuning and test</text>
+<text x="120.0" y="219.75" fill="#eceae6" font-size="15" text-anchor="middle" font-weight="normal">tools (Python)</text>
+<rect x="35" y="270" width="170" height="80" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="120.0" y="295.55" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">Encoder calibration</text>
+<text x="120.0" y="314.55" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">least-squares fit,</text>
+<text x="120.0" y="333.55" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">10 numbers per joint</text>
+<polyline points="120,170 120,142" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<polyline points="120,270 120,242" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="300" y="30" width="345" height="340" rx="8" fill="#1f2122" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="472" y="58" fill="#eceae6" font-size="16" text-anchor="middle" font-weight="bold">STM32, one per board</text>
+<rect x="315" y="80" width="185" height="52" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="407.5" y="111.25" fill="#eceae6" font-size="15" text-anchor="middle" font-weight="normal">Trajectory limiter</text>
+<rect x="315" y="152" width="185" height="66" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="407.5" y="180.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">PID with gravity and</text>
+<text x="407.5" y="199.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">velocity feedforward</text>
+<rect x="315" y="238" width="185" height="46" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="407.5" y="266.25" fill="#eceae6" font-size="15" text-anchor="middle" font-weight="normal">PWM output</text>
+<rect x="315" y="304" width="185" height="52" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="407.5" y="325.05" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">Encoder correction</text>
+<text x="407.5" y="344.05" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">5 harmonics</text>
+<polyline points="407,132 407,152" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<polyline points="407,218 407,238" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<polyline points="315,330 306,330 306,185 315,185" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="515" y="80" width="115" height="145" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="572" y="102" fill="#eceae6" font-size="15" text-anchor="middle" font-weight="bold">Safety</text>
+<text x="572" y="124" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">Heartbeat</text>
+<text x="572" y="141" fill="#bdbbb6" font-size="13" text-anchor="middle" font-weight="normal">500 ms</text>
+<text x="572" y="160" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">Each target</text>
+<text x="572" y="177" fill="#bdbbb6" font-size="13" text-anchor="middle" font-weight="normal">250 ms</text>
+<text x="572" y="196" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">Hardware</text>
+<text x="572" y="213" fill="#bdbbb6" font-size="13" text-anchor="middle" font-weight="normal">watchdog</text>
+<rect x="690" y="200" width="130" height="84" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="755.0" y="227.9" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Motor</text>
+<text x="755.0" y="246.9" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">gearbox</text>
+<text x="755.0" y="265.9" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">joint</text>
+<rect x="690" y="304" width="130" height="52" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="755.0" y="325.05" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">Hall effect</text>
+<text x="755.0" y="344.05" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">absolute encoder</text>
+<polyline points="500,261 690,261" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<polyline points="690,330 500,330" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<line x1="755" y1="284" x2="755" y2="304" stroke="#bdbbb6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<polyline points="207,106 315,106" fill="none" stroke="#338ced" stroke-width="2" marker-end="url(#arrow-338ced)" marker-start="url(#arrow-338ced)"/>
+<text x="258" y="94" fill="#338ced" font-size="13" text-anchor="middle" font-weight="bold">UART</text>
+<text x="258" y="130" fill="#bdbbb6" font-size="12" text-anchor="middle" font-weight="normal">COBS, CRC32,</text>
+<text x="258" y="146" fill="#bdbbb6" font-size="12" text-anchor="middle" font-weight="normal">sequence IDs</text></svg>
