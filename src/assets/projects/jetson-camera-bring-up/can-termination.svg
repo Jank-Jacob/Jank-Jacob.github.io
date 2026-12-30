@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 270" width="840" height="270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" role="img"><title>Why the CAN ports had no termination, and the fix</title><defs><marker id="arrow-0aac23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0aac23"/></marker><marker id="arrow-338ced" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#338ced"/></marker><marker id="arrow-bdbbb6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bdbbb6"/></marker><marker id="arrow-e76624" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker><marker id="arrow-eceae6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#eceae6"/></marker></defs><rect width="840" height="270" fill="#1f2122"/><text x="20" y="32" fill="#eceae6" font-size="16" text-anchor="start" font-weight="bold">At boot, before</text>
+<rect x="20" y="48" width="185" height="66" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="112.5" y="76.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Expander line</text>
+<text x="112.5" y="95.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">starts as an input</text>
+<polyline points="205,81 231,81" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="231" y="48" width="180" height="66" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="321.0" y="76.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Relay is on only</text>
+<text x="321.0" y="95.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">when the line is low</text>
+<polyline points="411,81 437,81" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="437" y="48" width="180" height="66" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="527.0" y="76.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">120 Ω terminator</text>
+<text x="527.0" y="95.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">disconnected</text>
+<polyline points="617,81 643,81" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="643" y="48" width="170" height="66" rx="8" fill="#2a2c2e" stroke="#e76624" stroke-width="2"/>
+<text x="728.0" y="76.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">No answers, buffer</text>
+<text x="728.0" y="95.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">fills with errors</text>
+<text x="20" y="152" fill="#eceae6" font-size="16" text-anchor="start" font-weight="bold">With the boot service</text>
+<rect x="20" y="168" width="185" height="66" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="112.5" y="196.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Service drives the</text>
+<text x="112.5" y="215.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">line low at boot</text>
+<polyline points="205,201 231,201" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="231" y="168" width="180" height="66" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="321.0" y="205.9" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Relay on</text>
+<polyline points="411,201 437,201" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="437" y="168" width="180" height="66" rx="8" fill="#2a2c2e" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="527.0" y="196.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">120 Ω terminator</text>
+<text x="527.0" y="215.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">across CAN H and L</text>
+<polyline points="617,201 643,201" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
+<rect x="643" y="168" width="170" height="66" rx="8" fill="#2a2c2e" stroke="#0aac23" stroke-width="2"/>
+<text x="728.0" y="205.9" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">Bus works</text></svg>

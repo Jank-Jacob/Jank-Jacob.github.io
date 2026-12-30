@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" role="img"><title>How two devices of one camera could take each other's replies, and the fix</title><defs><marker id="arrow-0aac23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0aac23"/></marker><marker id="arrow-338ced" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#338ced"/></marker><marker id="arrow-bdbbb6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bdbbb6"/></marker><marker id="arrow-e76624" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker><marker id="arrow-eceae6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#eceae6"/></marker></defs><rect width="840" height="340" fill="#1f2122"/><text x="20" y="32" fill="#eceae6" font-size="16" text-anchor="start" font-weight="bold">Before: each half of a command locked on its own</text>
+<text x="20" y="72" fill="#eceae6" font-size="14" text-anchor="start" font-weight="normal">Shared I2C link</text>
+<rect x="200" y="50" width="146" height="34" rx="8" fill="#24476b" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="273.0" y="72" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">A: command</text>
+<rect x="350" y="50" width="146" height="34" rx="8" fill="#4a3a5c" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="423.0" y="72" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">B: command</text>
+<rect x="500" y="50" width="156" height="34" rx="8" fill="#e76624" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="578.0" y="72" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">A reads B's reply</text>
+<rect x="660" y="50" width="156" height="34" rx="8" fill="#e76624" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="738.0" y="72" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">B reads A's reply</text>
+<text x="200" y="112" fill="#e76624" font-size="15" text-anchor="start" font-weight="bold">Camera starts with the wrong data, or not at all</text>
+<text x="20" y="172" fill="#eceae6" font-size="16" text-anchor="start" font-weight="bold">After: one lock for the camera, held across command and reply</text>
+<text x="20" y="212" fill="#eceae6" font-size="14" text-anchor="start" font-weight="normal">Shared I2C link</text>
+<rect x="200" y="190" width="146" height="34" rx="8" fill="#24476b" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="273.0" y="212" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">A: command</text>
+<rect x="350" y="190" width="146" height="34" rx="8" fill="#24476b" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="423.0" y="212" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">A: reply</text>
+<rect x="500" y="190" width="156" height="34" rx="8" fill="#4a3a5c" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="578.0" y="212" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">B: command</text>
+<rect x="660" y="190" width="156" height="34" rx="8" fill="#4a3a5c" stroke="#4a4d50" stroke-width="1.5"/>
+<text x="738.0" y="212" fill="#eceae6" font-size="13" text-anchor="middle" font-weight="normal">B: reply</text>
+<text x="200" y="252" fill="#0aac23" font-size="15" text-anchor="start" font-weight="bold"></text>
+<text x="200" y="290" fill="#0aac23" font-size="15" text-anchor="start" font-weight="bold">All 16 streams appeared on 7 of 7 boots</text>
+<line x1="200" y1="232" x2="496" y2="232" stroke="#338ced" stroke-width="3"/>
+<line x1="500" y1="232" x2="816" y2="232" stroke="#338ced" stroke-width="3"/>
+<text x="348" y="250" fill="#338ced" font-size="13" text-anchor="middle" font-weight="normal">camera lock</text>
+<text x="658" y="250" fill="#338ced" font-size="13" text-anchor="middle" font-weight="normal">camera lock</text>
+<text x="20" y="322" fill="#bdbbb6" font-size="13" text-anchor="start" font-weight="normal">A = one of a camera's devices starting up. B = the desktop media service reading another of its devices.</text></svg>
