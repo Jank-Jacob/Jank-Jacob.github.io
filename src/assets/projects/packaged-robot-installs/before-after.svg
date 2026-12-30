@@ -44,5 +44,5 @@
 <text x="497.0" y="329.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">the stack</text>
 <polyline points="582,315 608,315" fill="none" stroke="#bdbbb6" stroke-width="2" marker-end="url(#arrow-bdbbb6)"/>
 <rect x="608" y="284" width="212" height="62" rx="8" fill="#2a2c2e" stroke="#0aac23" stroke-width="2"/>
-<text x="714.0" y="310.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="bold">A few prompts</text>
+<text x="714.0" y="310.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="bold">A few browser steps</text>
 <text x="714.0" y="329.4" fill="#eceae6" font-size="14" text-anchor="middle" font-weight="normal">30 min flash</text></svg>

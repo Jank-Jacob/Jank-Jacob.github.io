@@ -1,12 +1,12 @@
 ---
-title: Robot setup, from a week by hand to a few prompts
+title: Robot setup, from a week by hand to a few steps in a browser
 summary: Cut robot setup from about a week by an engineer to about two hours by a technician, then wrote rigs that set up a blank compute unit from a browser.
 period: 2025 to 2026
 featured: false
 order: 30
 tags: [software]
 highlights:
-  - "Robot setup went from about a week for a trained engineer to about two hours for a technician"
+  - "Robot setup went from about a week for a trained engineer to about two hours for a technician, not counting camera calibration"
   - "More than 30 full robot installs across the team, including robots wiped and set up again"
   - "Wrote three rigs that take a blank compute unit to installed robot software over one USB-C cable"
 role: Install process, packaging, CI and production rigs
@@ -54,14 +54,14 @@ The latest robots run on a Jetson compute module, so setup had to start from a b
 
 <figure>
 
-![Three flows. By hand: clone and build all the source, replace system libraries by hand, calibrate and configure by hand, about a week for a trained engineer. Packaged: certificate and identity, install the meta package, set the joint zeros, about two hours for a technician. Rigs: flash the image, set up identity, certificate, WiFi and Docker, install the stack, a few prompts](../../assets/projects/packaged-robot-installs/before-after.svg)
+![Three flows. By hand: clone and build all the source, replace system libraries by hand, calibrate and configure by hand, about a week for a trained engineer. Packaged: certificate and identity, install the meta package, set the joint zeros, about two hours for a technician. Rigs: flash the image, set up identity, certificate, WiFi and Docker, install the stack, a few steps in a browser](../../assets/projects/packaged-robot-installs/before-after.svg)
 
 <figcaption>Setting up a robot by hand, from packages and with the production rigs. The two hours does not include camera calibration.</figcaption>
 </figure>
 
-Setting up a robot went from about a week of an engineer's time to about two hours, done by a technician. Across the team there were more than 30 full installs, counting robots wiped and set up again for each new version. With the packaged process, a technician could set up a robot alone. On the second generation there were about five installs, and I did four of them myself.
+Setting up a robot went from about a week of an engineer's time to about two hours, done by a technician, not counting camera calibration. Across the team there were more than 30 full installs, counting robots wiped and set up again for each new version. With the packaged process, a technician could set up a robot alone. On the second generation there were about five installs, and I did four of them myself.
 
-On the latest robots, going from a blank module to a robot with its software installed takes about 30 minutes of flashing and a handful of prompts.
+On the latest robots, going from a blank module to a robot with its software installed takes about 30 minutes of flashing and a few questions answered in a browser.
 
 ## What I would change
 
