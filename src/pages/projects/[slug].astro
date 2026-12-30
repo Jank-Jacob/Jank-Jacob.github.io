@@ -84,15 +84,33 @@ const sections = headings.filter((heading) => heading.depth === 2);
   </article>
 </Base>
 
+<dialog class="image-viewer" aria-label="Full-size image">
+  <button type="button" class="close">Close</button>
+  <div class="scroller"><img alt="" /></div>
+</dialog>
+
 <script>
-  // Links each captioned image to its full-size file, so diagrams can be opened and zoomed on a phone.
+  // Opens each captioned image in a full-screen viewer, enlarged on phones so diagram text can be read.
+  const viewer = document.querySelector<HTMLDialogElement>('.image-viewer')!;
+  const scroller = viewer.querySelector<HTMLElement>('.scroller')!;
+  const fullImage = viewer.querySelector('img')!;
+
   for (const image of document.querySelectorAll<HTMLImageElement>('.prose figure img')) {
-    const link = document.createElement('a');
-    link.href = image.src;
-    link.className = 'full-size';
-    image.replaceWith(link);
-    link.append(image);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'full-size';
+    image.replaceWith(button);
+    button.append(image);
+    button.addEventListener('click', () => {
+      fullImage.src = image.src;
+      fullImage.alt = image.alt;
+      viewer.showModal();
+      scroller.scrollTo(0, 0);
+    });
   }
+
+  // Closes on the button or a tap anywhere. A drag scrolls instead, because it does not count as a click.
+  viewer.addEventListener('click', () => viewer.close());
 </script>
 
 <style>
