@@ -3,7 +3,7 @@ title: Self-built CNC router
 summary: An open-source PrintNC v3 router, built with my VEXU team, that cut the aluminium structure of our 2023 and 2024 robots.
 period: 2022 to 2024
 featured: true
-order: 2
+order: 6
 tags: [mechanical, manufacturing]
 highlights:
   - "With 3D-printed parts, it made almost all of the structure of our 2023 and 2024 robots"
