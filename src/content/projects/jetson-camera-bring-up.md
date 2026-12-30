@@ -17,7 +17,7 @@ myPart:
   - Driver, device tree and I/O fixes for the cameras and CAN ports
   - Hardware debugging from the board schematics
 othersPart:
-  - A colleague found the root cause of the camera trigger fault
+  - The board maker found the root cause of the camera trigger fault, from my reports and a colleague's
 cover: ../../assets/projects/jetson-camera-bring-up/camera-race.svg
 coverAlt: Timeline diagram of two devices of one camera sharing a link, before and after the lock fix
 videos: []
@@ -73,7 +73,7 @@ The board maker's device tree had entries for these lines, but Linux never appli
 
 ### Cameras that would not trigger together
 
-The cameras take each frame when a shared trigger signal pulses, so every camera's frames line up in time. On one version of the carrier board, a processor pin also wired to that signal was left driving it at boot, holding it low, so the cameras never received a trigger. I checked this on hardware. Two outputs driving one line against each other is close to a short circuit and can damage the hardware. So, unlike the terminators, I fixed this one in the image's pin configuration, which releases the pin before any software runs.
+The cameras take each frame when a shared trigger signal pulses, so every camera's frames line up in time. On one version of the carrier board, a processor pin also wired to that signal was left driving it at boot, holding it low, so the cameras never received a trigger. The board maker found this from my reports and a colleague's, and I checked it on hardware. Two outputs driving one line against each other is close to a short circuit and can damage the hardware. So, unlike the terminators, I fixed this one in the image's pin configuration, which releases the pin before any software runs.
 
 ### A trigger generator missing on some boots
 

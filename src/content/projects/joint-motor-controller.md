@@ -1,13 +1,13 @@
 ---
 title: Motor controller for robot joints
-summary: STM32 firmware and Linux tools for robot joint motors, including an encoder correction that cut position error from 2.5 to 0.3 degrees RMS.
+summary: STM32 firmware and Linux tools for robot joint motors, including a correction that cut encoder error from 2.5 to 0.3 degrees RMS.
 period: 2025 to 2026
 featured: true
 order: 1
 tags: [embedded, controls, software]
 highlights:
   - "New joint firmware in C++ that builds for three boards and can be tested on a PC"
-  - "Joint position error cut from 2.5 to 0.3 degrees RMS on the joint tested, with no new hardware"
+  - "Encoder error cut from 2.5 to 0.3 degrees RMS on the joint tested, with no new hardware"
   - "Traced a motor that ran at full power after a crash to the state of one pin during start-up"
 role: Firmware and tools
 team: Solo, at Clutterbot
@@ -65,7 +65,7 @@ Turning an unloaded joint at constant speed showed an error that repeated every 
 
 The hardware could not be changed, so the fix had to be in software. A repeating error can be modelled, so I added my own correction on top of the chip's. I had planned a lookup table, but a harmonic fit needs far less data to store or send over UART for each joint, and I wanted to show that a cyclical error could be corrected with a cyclical model. I analysed the first ten harmonics and kept five, because more made little difference and risked overfitting. One calibration run sets the chip's gains, then fits the harmonics by least squares on the Linux side, giving ten numbers per joint (a sine and a cosine for each harmonic) that the firmware applies as it runs. The reference is the motor's own pulses, used as a basic incremental encoder. They are counted before the gearbox, where the motor turns more than a hundred times for each turn of the joint. A final pass in the reverse direction checks that the correction holds both ways.
 
-I developed the correction on a different joint from the worst ones, because its gearbox was sturdier and could turn past a full revolution. On that joint, the error went from 2.5 to 0.3 degrees RMS, and the largest single error from 5.6 to 1.7 degrees. That took no new hardware, and was better than I expected.
+I developed the correction on a different joint from the worst ones, because its gearbox was sturdier and could turn past a full revolution. On that joint, the error went from 2.5 to 0.3 degrees RMS, and the largest single error from 5.6 to 1.7 degrees. That took no new hardware, and was better than I expected. The worst joints came down to about the same level, though I do not have exact figures for them.
 
 <figure>
 

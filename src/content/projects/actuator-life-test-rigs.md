@@ -15,10 +15,10 @@ tools: [Python, FastAPI, STM32, OBS, SQLite]
 myPart:
   - Designed the mounts and weighted test arms
   - Added gravity compensation to the firmware for the first version
-  - Rewrote the test software for the second version
+  - Wrote the first version's test software with the intern, then rewrote it for the second version
   - Wrote the firmware and interface library for the third version, and moved the rig software onto them
 othersPart:
-  - An intern I managed wrote most of the test software for the first version
+  - An intern I managed wrote much of the test software for the first version
 cover: ../../assets/projects/joint-motor-controller/joint-1kg.jpg
 coverAlt: A joint on a wooden test stand, with a disc weight on the end of its arm
 videos: []

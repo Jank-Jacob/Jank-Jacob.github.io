@@ -44,7 +44,7 @@ A packet is a batch of fields to read or to write.
 - A field that holds a value per joint carries a bitmap of the joints included, so a packet can carry one joint without sending all six.
 - A reply echoes the sequence number of its request. Each side counts gaps in the sequence to detect lost packets.
 - COBS framing removes every zero byte from inside a packet, so a zero only ever marks the end of one. After a corrupted byte, the receiver finds the next packet at the next zero.
-- The CRC32 uses the same settings as the STM32's hardware CRC unit, so the firmware can check packets in hardware.
+- The CRC32 uses the same settings as the STM32's hardware CRC unit, so the firmware checks packets in hardware.
 
 Because a tool asks for fields by ID instead of expecting a fixed message, firmware and tools from slightly different versions could often still work together, as long as new fields were added at the end of the schema. That made it simpler to know when an update was really needed. Identity, heartbeat and health fields sit in a fixed core range, separate from the application's fields, so they stay the same across versions.
 
@@ -66,7 +66,7 @@ The library has no hardware dependencies, so the framing, checksum and ring buff
 
 I treated the link as one that would lose or corrupt bytes now and then, because we had seen comms dropouts before without finding their cause. That made getting back in step after an error the first requirement. With a length prefix, one corrupted length byte can leave the receiver misreading everything after it until something else resynchronises it. With COBS, the next zero byte always marks a packet boundary. SLIP-style escaping also resynchronises, but its overhead grows with every control byte in the data, so a packet's size depends on its contents. COBS adds at most one byte in every 254, which is small and predictable. I had also seen it work reliably on my university VEXU robots. COBS/R, a variant that often saves one more byte, is a compile-time option I added to benchmark it, not to run on the robot.
 
-The STM32's hardware CRC unit only calculates CRC32, so the check costs the processor almost nothing. A software CRC16 would save two bytes per packet, and I kept that in reserve in case the link ran short of bandwidth.
+On the STM32 we used, the hardware CRC unit only calculates CRC32, so the check costs the processor almost nothing. A software CRC16 would save two bytes per packet, and I kept that in reserve in case the link ran short of bandwidth.
 
 ## What I would change
 
