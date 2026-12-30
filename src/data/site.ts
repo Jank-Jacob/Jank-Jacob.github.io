@@ -6,7 +6,7 @@ export const site = {
   degree: 'BE (Hons) Mechatronics, University of Auckland',
   // Opening line above the name on the home page, then the line under the job and degree.
   hook: 'A short time ago, in a workshop not too far away...',
-  intro: 'Commanded a ragtag team, built robots, faced disasters head on, and learnt a thing or two along the way.',
+  intro: 'Commanded a ragtag team, survived several disasters (some of them my own doing), and somehow ended up nicknamed the mailman, because I deliver.',
   // Home page title and description, shown in search results and link previews.
   homeTitle: 'Jacob Church, Mechatronics Engineer',
   description: 'Robots, a self-built CNC router and other projects I have designed, built and fixed.',
