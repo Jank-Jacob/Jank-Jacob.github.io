@@ -3,7 +3,7 @@ title: Serial protocol for robot joint controllers
 summary: A UART protocol and C++ library that let Linux read or change any shared value in the joint firmware at run time, built for fast development on test rigs.
 period: "2026"
 featured: true
-order: 3
+order: 5
 tags: [embedded, software]
 highlights:
   - "Any value the firmware shares can be read or changed from Linux or Python while it runs, with no rebuild"

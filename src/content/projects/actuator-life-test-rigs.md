@@ -3,7 +3,7 @@ title: Actuator life-test rigs
 summary: Test stands that run joint motors and gearboxes until they fail. I built three versions, which ran unattended and reported failures to Slack.
 period: 2025 to 2026
 featured: true
-order: 5
+order: 3
 tags: [mechanical, software, embedded]
 highlights:
   - "Tests run unattended, and stop themselves when a move fails"
